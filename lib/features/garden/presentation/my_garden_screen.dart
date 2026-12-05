@@ -8,6 +8,7 @@ import '../../../app/widgets/widgets.dart';
 import '../application/garden_provider.dart';
 import '../application/planting_actions.dart';
 import '../domain/planting.dart';
+import 'add_custom_plant_screen.dart';
 import 'widgets/planting_card.dart';
 
 /// Where RC-01 lives; the garden's add button opens it.
@@ -370,6 +371,12 @@ class _EmptyGarden extends StatelessWidget {
             GeauxButton(
               label: 'Find a plant',
               onPressed: () => context.push(_findPlantsRoute),
+            ),
+            const SizedBox(height: AppSpacing.sm),
+            GeauxButton(
+              label: 'Add your own plant',
+              variant: GeauxButtonVariant.text,
+              onPressed: () => addCustomPlant(context),
             ),
           ],
         ),
