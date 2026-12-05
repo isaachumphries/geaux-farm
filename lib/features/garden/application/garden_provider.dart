@@ -8,7 +8,7 @@ import '../../care/domain/care_schedule.dart';
 import '../../care/domain/slot.dart';
 import '../../care/domain/stage.dart';
 import '../../care/domain/water_due.dart';
-import '../../catalog/data/catalog_provider.dart';
+import '../../catalog/data/custom_plants_repository.dart';
 import '../../catalog/domain/plant.dart';
 import '../../onboarding/data/profile_providers.dart';
 import '../../onboarding/domain/space.dart';
@@ -88,7 +88,7 @@ final careLogProvider = StreamProvider<List<CareEvent>>((ref) {
 final gardenProvider = FutureProvider<List<PlantingView>>((ref) async {
   final today = ref.watch(todayProvider);
   final plantings = await ref.watch(plantingsProvider.future);
-  final plants = await ref.watch(catalogProvider.future);
+  final plants = await ref.watch(allPlantsProvider.future);
   final spaces = await ref.watch(gardenSpacesProvider.future);
 
   final plantsById = {for (final p in plants) p.id: p};

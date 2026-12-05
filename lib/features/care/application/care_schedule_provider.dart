@@ -1,6 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../catalog/data/catalog_provider.dart';
+import '../../catalog/data/custom_plants_repository.dart';
 import '../../garden/data/plantings_provider.dart';
 import '../../onboarding/data/profile_providers.dart';
 import '../../recommendations/application/clock_provider.dart';
@@ -51,7 +51,7 @@ final careScheduleProvider =
       final spaces = await ref.watch(spacesProvider.future);
       final events = await ref.watch(careEventsProvider.future);
       final profile = await ref.watch(userProfileProvider.future);
-      final plants = await ref.watch(catalogProvider.future);
+      final plants = await ref.watch(allPlantsProvider.future);
       final days = await ref.watch(careForecastDaysProvider.future);
       final today = ref.watch(todayProvider);
       final now = ref.read(clockProvider)();
