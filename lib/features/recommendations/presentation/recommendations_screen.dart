@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_symbols_icons/symbols.dart';
 
+import '../../garden/presentation/add_custom_plant_screen.dart';
 import '../../../app/theme.dart';
 import '../../../app/widgets/widgets.dart';
 import '../../climate/data/climate_provider.dart';
@@ -132,6 +133,7 @@ class _Results extends ConsumerWidget {
       AsyncData(:final value) when value.isEmpty => const GeauxEmptyState(
         message: recommendationsEmptyCopy,
         icon: Symbols.eco_rounded,
+        action: AddOwnPlantLink(),
       ),
       AsyncData(:final value) => _PlantList(
         plants: value,
@@ -170,10 +172,11 @@ class _PlantList extends StatelessWidget {
         AppSpacing.screenPadding,
         AppSpacing.xl,
       ),
-      itemCount: plants.length + 1,
+      itemCount: plants.length + 2,
       separatorBuilder: (_, _) => const SizedBox(height: AppSpacing.md),
       itemBuilder: (context, i) {
         if (i == 0) return _CountLine(plants.length);
+        if (i == plants.length + 1) return const AddOwnPlantLink();
         final s = plants[i - 1];
         return PlantCard(
           key: ValueKey(s.plant.id),
@@ -199,6 +202,30 @@ class _CountLine extends StatelessWidget {
     return Text(
       '$count ${count == 1 ? 'plant' : 'plants'} · sorted by best fit',
       style: AppText.bodySm.copyWith(color: AppColors.soil600),
+    );
+  }
+}
+
+/// "Can't find your plant?" under the list and in the empty state; opens
+/// the add-your-own-plant form.
+class AddOwnPlantLink extends StatelessWidget {
+  const AddOwnPlantLink({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: [
+        Text(
+          "Can't find your plant?",
+          textAlign: TextAlign.center,
+          style: AppText.bodySm.copyWith(color: AppColors.soil600),
+        ),
+        GeauxButton(
+          label: 'Add your own plant',
+          variant: GeauxButtonVariant.text,
+          onPressed: () => addCustomPlant(context),
+        ),
+      ],
     );
   }
 }

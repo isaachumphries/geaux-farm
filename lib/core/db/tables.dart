@@ -1,5 +1,6 @@
 import 'package:drift/drift.dart';
 
+import '../../features/catalog/domain/plant.dart';
 import '../../features/climate/domain/climate_profile.dart';
 import '../../features/garden/domain/planting.dart';
 import '../../features/onboarding/domain/space.dart';
@@ -182,6 +183,27 @@ class GuideProjectsTable extends Table {
   TextColumn get coverUrl => text().nullable()();
   TextColumn get materialsJson => text()();
   TextColumn get stepsJson => text()();
+  DateTimeColumn get createdAt => dateTime()();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+/// A plant the user described themselves because it is not in
+/// `plants.json`. Read back as a [Plant] by `customPlantsProvider`.
+@DataClassName('CustomPlantRow')
+class CustomPlantsTable extends Table {
+  @override
+  String get tableName => 'custom_plants';
+
+  TextColumn get id => text()();
+  TextColumn get commonName => text()();
+  TextColumn get category => textEnum<PlantCategory>()();
+  TextColumn get maturityKind => textEnum<MaturityKind>()();
+  TextColumn get startMethod => textEnum<StartMethod>()();
+  IntColumn get daysMin => integer()();
+  IntColumn get daysMax => integer()();
+  IntColumn get waterEveryDays => integer()();
   DateTimeColumn get createdAt => dateTime()();
 
   @override

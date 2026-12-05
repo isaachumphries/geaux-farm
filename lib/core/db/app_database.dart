@@ -3,6 +3,7 @@ import 'package:drift_flutter/drift_flutter.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../features/care/domain/care_event.dart';
+import '../../features/catalog/domain/plant.dart';
 import '../../features/climate/domain/climate_profile.dart';
 import '../../features/garden/domain/planting.dart';
 import '../../features/onboarding/domain/availability.dart';
@@ -26,6 +27,7 @@ part 'app_database.g.dart';
     PlantingsTable,
     CareEventsTable,
     GuideProjectsTable,
+    CustomPlantsTable,
   ],
 )
 class AppDatabase extends _$AppDatabase {
@@ -47,11 +49,15 @@ class AppDatabase extends _$AppDatabase {
 
   // Every schema change bumps this and adds a step to [migration].
   @override
-  int get schemaVersion => 1;
+  int get schemaVersion => 2;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
     onCreate: (m) => m.createAll(),
+    onUpgrade: (m, from, to) async {
+      // v2: plants the user adds themselves.
+      if (from < 2) await m.createTable(customPlantsTable);
+    },
     // SQLite leaves foreign keys off per connection; the care_events
     // cascade needs them on.
     beforeOpen: (details) => customStatement('PRAGMA foreign_keys = ON'),

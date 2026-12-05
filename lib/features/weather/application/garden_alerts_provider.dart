@@ -6,7 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/notifications/notification_providers.dart';
 import '../../care/domain/stage.dart';
-import '../../catalog/data/catalog_provider.dart';
+import '../../catalog/data/custom_plants_repository.dart';
 import '../../garden/data/plantings_provider.dart';
 import '../../garden/domain/planting.dart';
 import '../../onboarding/data/profile_providers.dart';
@@ -20,7 +20,7 @@ final outdoorPlantingsProvider = FutureProvider<List<OutdoorPlanting>>((
   ref,
 ) async {
   final plantings = await ref.watch(plantingsProvider.future);
-  final plants = await ref.watch(catalogProvider.future);
+  final plants = await ref.watch(allPlantsProvider.future);
   final today = ref.watch(todayProvider);
   final byId = {for (final p in plants) p.id: p};
   return [

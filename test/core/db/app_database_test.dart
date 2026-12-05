@@ -38,11 +38,11 @@ void main() {
             ),
           );
 
-  test('schemaVersion is 1', () {
-    expect(db.schemaVersion, 1);
+  test('schemaVersion is 2', () {
+    expect(db.schemaVersion, 2);
   });
 
-  test('opens with the nine plan/09 tables', () async {
+  test('opens with the nine plan/09 tables plus custom_plants', () async {
     final rows = await db
         .customSelect(
           "SELECT name FROM sqlite_master WHERE type = 'table' "
@@ -59,6 +59,7 @@ void main() {
       'plantings',
       'care_events',
       'guide_projects',
+      'custom_plants',
     });
   });
 
@@ -80,6 +81,7 @@ void main() {
       'plantings': {'planted_on', 'project_id'},
       'care_events': {'note', 'photo_path'},
       'guide_projects': {'cover_url'},
+      'custom_plants': <String>{},
     };
     const columnCounts = {
       'user_profile': 19,
@@ -91,6 +93,7 @@ void main() {
       'plantings': 11,
       'care_events': 6,
       'guide_projects': 7,
+      'custom_plants': 9,
     };
     for (final table in nullable.keys) {
       final cols = await db.customSelect('PRAGMA table_info($table)').get();
