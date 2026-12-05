@@ -5348,6 +5348,598 @@ class GuideProjectsTableCompanion extends UpdateCompanion<GuideProjectRow> {
   }
 }
 
+class $CustomPlantsTableTable extends CustomPlantsTable
+    with TableInfo<$CustomPlantsTableTable, CustomPlantRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $CustomPlantsTableTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _commonNameMeta = const VerificationMeta(
+    'commonName',
+  );
+  @override
+  late final GeneratedColumn<String> commonName = GeneratedColumn<String>(
+    'common_name',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  late final GeneratedColumnWithTypeConverter<PlantCategory, String> category =
+      GeneratedColumn<String>(
+        'category',
+        aliasedName,
+        false,
+        type: DriftSqlType.string,
+        requiredDuringInsert: true,
+      ).withConverter<PlantCategory>(
+        $CustomPlantsTableTable.$convertercategory,
+      );
+  @override
+  late final GeneratedColumnWithTypeConverter<MaturityKind, String>
+  maturityKind = GeneratedColumn<String>(
+    'maturity_kind',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  ).withConverter<MaturityKind>($CustomPlantsTableTable.$convertermaturityKind);
+  @override
+  late final GeneratedColumnWithTypeConverter<StartMethod, String> startMethod =
+      GeneratedColumn<String>(
+        'start_method',
+        aliasedName,
+        false,
+        type: DriftSqlType.string,
+        requiredDuringInsert: true,
+      ).withConverter<StartMethod>(
+        $CustomPlantsTableTable.$converterstartMethod,
+      );
+  static const VerificationMeta _daysMinMeta = const VerificationMeta(
+    'daysMin',
+  );
+  @override
+  late final GeneratedColumn<int> daysMin = GeneratedColumn<int>(
+    'days_min',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _daysMaxMeta = const VerificationMeta(
+    'daysMax',
+  );
+  @override
+  late final GeneratedColumn<int> daysMax = GeneratedColumn<int>(
+    'days_max',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _waterEveryDaysMeta = const VerificationMeta(
+    'waterEveryDays',
+  );
+  @override
+  late final GeneratedColumn<int> waterEveryDays = GeneratedColumn<int>(
+    'water_every_days',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    commonName,
+    category,
+    maturityKind,
+    startMethod,
+    daysMin,
+    daysMax,
+    waterEveryDays,
+    createdAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'custom_plants';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<CustomPlantRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('common_name')) {
+      context.handle(
+        _commonNameMeta,
+        commonName.isAcceptableOrUnknown(data['common_name']!, _commonNameMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_commonNameMeta);
+    }
+    if (data.containsKey('days_min')) {
+      context.handle(
+        _daysMinMeta,
+        daysMin.isAcceptableOrUnknown(data['days_min']!, _daysMinMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_daysMinMeta);
+    }
+    if (data.containsKey('days_max')) {
+      context.handle(
+        _daysMaxMeta,
+        daysMax.isAcceptableOrUnknown(data['days_max']!, _daysMaxMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_daysMaxMeta);
+    }
+    if (data.containsKey('water_every_days')) {
+      context.handle(
+        _waterEveryDaysMeta,
+        waterEveryDays.isAcceptableOrUnknown(
+          data['water_every_days']!,
+          _waterEveryDaysMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_waterEveryDaysMeta);
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  CustomPlantRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return CustomPlantRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      commonName: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}common_name'],
+      )!,
+      category: $CustomPlantsTableTable.$convertercategory.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.string,
+          data['${effectivePrefix}category'],
+        )!,
+      ),
+      maturityKind: $CustomPlantsTableTable.$convertermaturityKind.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.string,
+          data['${effectivePrefix}maturity_kind'],
+        )!,
+      ),
+      startMethod: $CustomPlantsTableTable.$converterstartMethod.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.string,
+          data['${effectivePrefix}start_method'],
+        )!,
+      ),
+      daysMin: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}days_min'],
+      )!,
+      daysMax: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}days_max'],
+      )!,
+      waterEveryDays: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}water_every_days'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+    );
+  }
+
+  @override
+  $CustomPlantsTableTable createAlias(String alias) {
+    return $CustomPlantsTableTable(attachedDatabase, alias);
+  }
+
+  static JsonTypeConverter2<PlantCategory, String, String> $convertercategory =
+      const EnumNameConverter<PlantCategory>(PlantCategory.values);
+  static JsonTypeConverter2<MaturityKind, String, String>
+  $convertermaturityKind = const EnumNameConverter<MaturityKind>(
+    MaturityKind.values,
+  );
+  static JsonTypeConverter2<StartMethod, String, String> $converterstartMethod =
+      const EnumNameConverter<StartMethod>(StartMethod.values);
+}
+
+class CustomPlantRow extends DataClass implements Insertable<CustomPlantRow> {
+  final String id;
+  final String commonName;
+  final PlantCategory category;
+  final MaturityKind maturityKind;
+  final StartMethod startMethod;
+  final int daysMin;
+  final int daysMax;
+  final int waterEveryDays;
+  final DateTime createdAt;
+  const CustomPlantRow({
+    required this.id,
+    required this.commonName,
+    required this.category,
+    required this.maturityKind,
+    required this.startMethod,
+    required this.daysMin,
+    required this.daysMax,
+    required this.waterEveryDays,
+    required this.createdAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['common_name'] = Variable<String>(commonName);
+    {
+      map['category'] = Variable<String>(
+        $CustomPlantsTableTable.$convertercategory.toSql(category),
+      );
+    }
+    {
+      map['maturity_kind'] = Variable<String>(
+        $CustomPlantsTableTable.$convertermaturityKind.toSql(maturityKind),
+      );
+    }
+    {
+      map['start_method'] = Variable<String>(
+        $CustomPlantsTableTable.$converterstartMethod.toSql(startMethod),
+      );
+    }
+    map['days_min'] = Variable<int>(daysMin);
+    map['days_max'] = Variable<int>(daysMax);
+    map['water_every_days'] = Variable<int>(waterEveryDays);
+    map['created_at'] = Variable<DateTime>(createdAt);
+    return map;
+  }
+
+  CustomPlantsTableCompanion toCompanion(bool nullToAbsent) {
+    return CustomPlantsTableCompanion(
+      id: Value(id),
+      commonName: Value(commonName),
+      category: Value(category),
+      maturityKind: Value(maturityKind),
+      startMethod: Value(startMethod),
+      daysMin: Value(daysMin),
+      daysMax: Value(daysMax),
+      waterEveryDays: Value(waterEveryDays),
+      createdAt: Value(createdAt),
+    );
+  }
+
+  factory CustomPlantRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return CustomPlantRow(
+      id: serializer.fromJson<String>(json['id']),
+      commonName: serializer.fromJson<String>(json['commonName']),
+      category: $CustomPlantsTableTable.$convertercategory.fromJson(
+        serializer.fromJson<String>(json['category']),
+      ),
+      maturityKind: $CustomPlantsTableTable.$convertermaturityKind.fromJson(
+        serializer.fromJson<String>(json['maturityKind']),
+      ),
+      startMethod: $CustomPlantsTableTable.$converterstartMethod.fromJson(
+        serializer.fromJson<String>(json['startMethod']),
+      ),
+      daysMin: serializer.fromJson<int>(json['daysMin']),
+      daysMax: serializer.fromJson<int>(json['daysMax']),
+      waterEveryDays: serializer.fromJson<int>(json['waterEveryDays']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'commonName': serializer.toJson<String>(commonName),
+      'category': serializer.toJson<String>(
+        $CustomPlantsTableTable.$convertercategory.toJson(category),
+      ),
+      'maturityKind': serializer.toJson<String>(
+        $CustomPlantsTableTable.$convertermaturityKind.toJson(maturityKind),
+      ),
+      'startMethod': serializer.toJson<String>(
+        $CustomPlantsTableTable.$converterstartMethod.toJson(startMethod),
+      ),
+      'daysMin': serializer.toJson<int>(daysMin),
+      'daysMax': serializer.toJson<int>(daysMax),
+      'waterEveryDays': serializer.toJson<int>(waterEveryDays),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+    };
+  }
+
+  CustomPlantRow copyWith({
+    String? id,
+    String? commonName,
+    PlantCategory? category,
+    MaturityKind? maturityKind,
+    StartMethod? startMethod,
+    int? daysMin,
+    int? daysMax,
+    int? waterEveryDays,
+    DateTime? createdAt,
+  }) => CustomPlantRow(
+    id: id ?? this.id,
+    commonName: commonName ?? this.commonName,
+    category: category ?? this.category,
+    maturityKind: maturityKind ?? this.maturityKind,
+    startMethod: startMethod ?? this.startMethod,
+    daysMin: daysMin ?? this.daysMin,
+    daysMax: daysMax ?? this.daysMax,
+    waterEveryDays: waterEveryDays ?? this.waterEveryDays,
+    createdAt: createdAt ?? this.createdAt,
+  );
+  CustomPlantRow copyWithCompanion(CustomPlantsTableCompanion data) {
+    return CustomPlantRow(
+      id: data.id.present ? data.id.value : this.id,
+      commonName: data.commonName.present
+          ? data.commonName.value
+          : this.commonName,
+      category: data.category.present ? data.category.value : this.category,
+      maturityKind: data.maturityKind.present
+          ? data.maturityKind.value
+          : this.maturityKind,
+      startMethod: data.startMethod.present
+          ? data.startMethod.value
+          : this.startMethod,
+      daysMin: data.daysMin.present ? data.daysMin.value : this.daysMin,
+      daysMax: data.daysMax.present ? data.daysMax.value : this.daysMax,
+      waterEveryDays: data.waterEveryDays.present
+          ? data.waterEveryDays.value
+          : this.waterEveryDays,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('CustomPlantRow(')
+          ..write('id: $id, ')
+          ..write('commonName: $commonName, ')
+          ..write('category: $category, ')
+          ..write('maturityKind: $maturityKind, ')
+          ..write('startMethod: $startMethod, ')
+          ..write('daysMin: $daysMin, ')
+          ..write('daysMax: $daysMax, ')
+          ..write('waterEveryDays: $waterEveryDays, ')
+          ..write('createdAt: $createdAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    commonName,
+    category,
+    maturityKind,
+    startMethod,
+    daysMin,
+    daysMax,
+    waterEveryDays,
+    createdAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is CustomPlantRow &&
+          other.id == this.id &&
+          other.commonName == this.commonName &&
+          other.category == this.category &&
+          other.maturityKind == this.maturityKind &&
+          other.startMethod == this.startMethod &&
+          other.daysMin == this.daysMin &&
+          other.daysMax == this.daysMax &&
+          other.waterEveryDays == this.waterEveryDays &&
+          other.createdAt == this.createdAt);
+}
+
+class CustomPlantsTableCompanion extends UpdateCompanion<CustomPlantRow> {
+  final Value<String> id;
+  final Value<String> commonName;
+  final Value<PlantCategory> category;
+  final Value<MaturityKind> maturityKind;
+  final Value<StartMethod> startMethod;
+  final Value<int> daysMin;
+  final Value<int> daysMax;
+  final Value<int> waterEveryDays;
+  final Value<DateTime> createdAt;
+  final Value<int> rowid;
+  const CustomPlantsTableCompanion({
+    this.id = const Value.absent(),
+    this.commonName = const Value.absent(),
+    this.category = const Value.absent(),
+    this.maturityKind = const Value.absent(),
+    this.startMethod = const Value.absent(),
+    this.daysMin = const Value.absent(),
+    this.daysMax = const Value.absent(),
+    this.waterEveryDays = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  CustomPlantsTableCompanion.insert({
+    required String id,
+    required String commonName,
+    required PlantCategory category,
+    required MaturityKind maturityKind,
+    required StartMethod startMethod,
+    required int daysMin,
+    required int daysMax,
+    required int waterEveryDays,
+    required DateTime createdAt,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       commonName = Value(commonName),
+       category = Value(category),
+       maturityKind = Value(maturityKind),
+       startMethod = Value(startMethod),
+       daysMin = Value(daysMin),
+       daysMax = Value(daysMax),
+       waterEveryDays = Value(waterEveryDays),
+       createdAt = Value(createdAt);
+  static Insertable<CustomPlantRow> custom({
+    Expression<String>? id,
+    Expression<String>? commonName,
+    Expression<String>? category,
+    Expression<String>? maturityKind,
+    Expression<String>? startMethod,
+    Expression<int>? daysMin,
+    Expression<int>? daysMax,
+    Expression<int>? waterEveryDays,
+    Expression<DateTime>? createdAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (commonName != null) 'common_name': commonName,
+      if (category != null) 'category': category,
+      if (maturityKind != null) 'maturity_kind': maturityKind,
+      if (startMethod != null) 'start_method': startMethod,
+      if (daysMin != null) 'days_min': daysMin,
+      if (daysMax != null) 'days_max': daysMax,
+      if (waterEveryDays != null) 'water_every_days': waterEveryDays,
+      if (createdAt != null) 'created_at': createdAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  CustomPlantsTableCompanion copyWith({
+    Value<String>? id,
+    Value<String>? commonName,
+    Value<PlantCategory>? category,
+    Value<MaturityKind>? maturityKind,
+    Value<StartMethod>? startMethod,
+    Value<int>? daysMin,
+    Value<int>? daysMax,
+    Value<int>? waterEveryDays,
+    Value<DateTime>? createdAt,
+    Value<int>? rowid,
+  }) {
+    return CustomPlantsTableCompanion(
+      id: id ?? this.id,
+      commonName: commonName ?? this.commonName,
+      category: category ?? this.category,
+      maturityKind: maturityKind ?? this.maturityKind,
+      startMethod: startMethod ?? this.startMethod,
+      daysMin: daysMin ?? this.daysMin,
+      daysMax: daysMax ?? this.daysMax,
+      waterEveryDays: waterEveryDays ?? this.waterEveryDays,
+      createdAt: createdAt ?? this.createdAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (commonName.present) {
+      map['common_name'] = Variable<String>(commonName.value);
+    }
+    if (category.present) {
+      map['category'] = Variable<String>(
+        $CustomPlantsTableTable.$convertercategory.toSql(category.value),
+      );
+    }
+    if (maturityKind.present) {
+      map['maturity_kind'] = Variable<String>(
+        $CustomPlantsTableTable.$convertermaturityKind.toSql(
+          maturityKind.value,
+        ),
+      );
+    }
+    if (startMethod.present) {
+      map['start_method'] = Variable<String>(
+        $CustomPlantsTableTable.$converterstartMethod.toSql(startMethod.value),
+      );
+    }
+    if (daysMin.present) {
+      map['days_min'] = Variable<int>(daysMin.value);
+    }
+    if (daysMax.present) {
+      map['days_max'] = Variable<int>(daysMax.value);
+    }
+    if (waterEveryDays.present) {
+      map['water_every_days'] = Variable<int>(waterEveryDays.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('CustomPlantsTableCompanion(')
+          ..write('id: $id, ')
+          ..write('commonName: $commonName, ')
+          ..write('category: $category, ')
+          ..write('maturityKind: $maturityKind, ')
+          ..write('startMethod: $startMethod, ')
+          ..write('daysMin: $daysMin, ')
+          ..write('daysMax: $daysMax, ')
+          ..write('waterEveryDays: $waterEveryDays, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -5371,6 +5963,8 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   );
   late final $GuideProjectsTableTable guideProjectsTable =
       $GuideProjectsTableTable(this);
+  late final $CustomPlantsTableTable customPlantsTable =
+      $CustomPlantsTableTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -5385,6 +5979,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     plantingsTable,
     careEventsTable,
     guideProjectsTable,
+    customPlantsTable,
   ];
   @override
   StreamQueryUpdateRules get streamUpdateRules => const StreamQueryUpdateRules([
@@ -8349,6 +8944,313 @@ typedef $$GuideProjectsTableTableProcessedTableManager =
       GuideProjectRow,
       PrefetchHooks Function()
     >;
+typedef $$CustomPlantsTableTableCreateCompanionBuilder =
+    CustomPlantsTableCompanion Function({
+      required String id,
+      required String commonName,
+      required PlantCategory category,
+      required MaturityKind maturityKind,
+      required StartMethod startMethod,
+      required int daysMin,
+      required int daysMax,
+      required int waterEveryDays,
+      required DateTime createdAt,
+      Value<int> rowid,
+    });
+typedef $$CustomPlantsTableTableUpdateCompanionBuilder =
+    CustomPlantsTableCompanion Function({
+      Value<String> id,
+      Value<String> commonName,
+      Value<PlantCategory> category,
+      Value<MaturityKind> maturityKind,
+      Value<StartMethod> startMethod,
+      Value<int> daysMin,
+      Value<int> daysMax,
+      Value<int> waterEveryDays,
+      Value<DateTime> createdAt,
+      Value<int> rowid,
+    });
+
+class $$CustomPlantsTableTableFilterComposer
+    extends Composer<_$AppDatabase, $CustomPlantsTableTable> {
+  $$CustomPlantsTableTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get commonName => $composableBuilder(
+    column: $table.commonName,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnWithTypeConverterFilters<PlantCategory, PlantCategory, String>
+  get category => $composableBuilder(
+    column: $table.category,
+    builder: (column) => ColumnWithTypeConverterFilters(column),
+  );
+
+  ColumnWithTypeConverterFilters<MaturityKind, MaturityKind, String>
+  get maturityKind => $composableBuilder(
+    column: $table.maturityKind,
+    builder: (column) => ColumnWithTypeConverterFilters(column),
+  );
+
+  ColumnWithTypeConverterFilters<StartMethod, StartMethod, String>
+  get startMethod => $composableBuilder(
+    column: $table.startMethod,
+    builder: (column) => ColumnWithTypeConverterFilters(column),
+  );
+
+  ColumnFilters<int> get daysMin => $composableBuilder(
+    column: $table.daysMin,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get daysMax => $composableBuilder(
+    column: $table.daysMax,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get waterEveryDays => $composableBuilder(
+    column: $table.waterEveryDays,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$CustomPlantsTableTableOrderingComposer
+    extends Composer<_$AppDatabase, $CustomPlantsTableTable> {
+  $$CustomPlantsTableTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get commonName => $composableBuilder(
+    column: $table.commonName,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get category => $composableBuilder(
+    column: $table.category,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get maturityKind => $composableBuilder(
+    column: $table.maturityKind,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get startMethod => $composableBuilder(
+    column: $table.startMethod,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get daysMin => $composableBuilder(
+    column: $table.daysMin,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get daysMax => $composableBuilder(
+    column: $table.daysMax,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get waterEveryDays => $composableBuilder(
+    column: $table.waterEveryDays,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$CustomPlantsTableTableAnnotationComposer
+    extends Composer<_$AppDatabase, $CustomPlantsTableTable> {
+  $$CustomPlantsTableTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get commonName => $composableBuilder(
+    column: $table.commonName,
+    builder: (column) => column,
+  );
+
+  GeneratedColumnWithTypeConverter<PlantCategory, String> get category =>
+      $composableBuilder(column: $table.category, builder: (column) => column);
+
+  GeneratedColumnWithTypeConverter<MaturityKind, String> get maturityKind =>
+      $composableBuilder(
+        column: $table.maturityKind,
+        builder: (column) => column,
+      );
+
+  GeneratedColumnWithTypeConverter<StartMethod, String> get startMethod =>
+      $composableBuilder(
+        column: $table.startMethod,
+        builder: (column) => column,
+      );
+
+  GeneratedColumn<int> get daysMin =>
+      $composableBuilder(column: $table.daysMin, builder: (column) => column);
+
+  GeneratedColumn<int> get daysMax =>
+      $composableBuilder(column: $table.daysMax, builder: (column) => column);
+
+  GeneratedColumn<int> get waterEveryDays => $composableBuilder(
+    column: $table.waterEveryDays,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+}
+
+class $$CustomPlantsTableTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $CustomPlantsTableTable,
+          CustomPlantRow,
+          $$CustomPlantsTableTableFilterComposer,
+          $$CustomPlantsTableTableOrderingComposer,
+          $$CustomPlantsTableTableAnnotationComposer,
+          $$CustomPlantsTableTableCreateCompanionBuilder,
+          $$CustomPlantsTableTableUpdateCompanionBuilder,
+          (
+            CustomPlantRow,
+            BaseReferences<
+              _$AppDatabase,
+              $CustomPlantsTableTable,
+              CustomPlantRow
+            >,
+          ),
+          CustomPlantRow,
+          PrefetchHooks Function()
+        > {
+  $$CustomPlantsTableTableTableManager(
+    _$AppDatabase db,
+    $CustomPlantsTableTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$CustomPlantsTableTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$CustomPlantsTableTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$CustomPlantsTableTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> commonName = const Value.absent(),
+                Value<PlantCategory> category = const Value.absent(),
+                Value<MaturityKind> maturityKind = const Value.absent(),
+                Value<StartMethod> startMethod = const Value.absent(),
+                Value<int> daysMin = const Value.absent(),
+                Value<int> daysMax = const Value.absent(),
+                Value<int> waterEveryDays = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => CustomPlantsTableCompanion(
+                id: id,
+                commonName: commonName,
+                category: category,
+                maturityKind: maturityKind,
+                startMethod: startMethod,
+                daysMin: daysMin,
+                daysMax: daysMax,
+                waterEveryDays: waterEveryDays,
+                createdAt: createdAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String commonName,
+                required PlantCategory category,
+                required MaturityKind maturityKind,
+                required StartMethod startMethod,
+                required int daysMin,
+                required int daysMax,
+                required int waterEveryDays,
+                required DateTime createdAt,
+                Value<int> rowid = const Value.absent(),
+              }) => CustomPlantsTableCompanion.insert(
+                id: id,
+                commonName: commonName,
+                category: category,
+                maturityKind: maturityKind,
+                startMethod: startMethod,
+                daysMin: daysMin,
+                daysMax: daysMax,
+                waterEveryDays: waterEveryDays,
+                createdAt: createdAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$CustomPlantsTableTable, CustomPlantRow>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $CustomPlantsTableTable,
+                    CustomPlantRow
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$CustomPlantsTableTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $CustomPlantsTableTable,
+      CustomPlantRow,
+      $$CustomPlantsTableTableFilterComposer,
+      $$CustomPlantsTableTableOrderingComposer,
+      $$CustomPlantsTableTableAnnotationComposer,
+      $$CustomPlantsTableTableCreateCompanionBuilder,
+      $$CustomPlantsTableTableUpdateCompanionBuilder,
+      (
+        CustomPlantRow,
+        BaseReferences<_$AppDatabase, $CustomPlantsTableTable, CustomPlantRow>,
+      ),
+      CustomPlantRow,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -8371,4 +9273,6 @@ class $AppDatabaseManager {
       $$CareEventsTableTableTableManager(_db, _db.careEventsTable);
   $$GuideProjectsTableTableTableManager get guideProjectsTable =>
       $$GuideProjectsTableTableTableManager(_db, _db.guideProjectsTable);
+  $$CustomPlantsTableTableTableManager get customPlantsTable =>
+      $$CustomPlantsTableTableTableManager(_db, _db.customPlantsTable);
 }
